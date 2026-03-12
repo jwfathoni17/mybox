@@ -248,10 +248,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const slidingContainer = document.getElementById("slidingContainer");
     if (slidingContainer) {
       const progress = current / total;
-      // Image starts at 0% (left-aligned, fully visible) 
-      // and slides left to -100% (fully scrolled through)
-      // This way movement is visible from the very first second
-      const moveAmount = -(progress * 100);
+      // Image starts at the right (at the slit) and moves left
+      // 100% means the left edge of the image is at the right edge of the area
+      // -150% ensures it moves completely past the left edge
+      const moveAmount = 100 - (progress * 250);
       slidingContainer.style.transform = `translateX(${moveAmount}%)`;
     }
 
