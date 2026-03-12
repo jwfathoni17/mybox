@@ -1,0 +1,510 @@
+:root {
+    --bg-primary: #fffdfc;
+    --text-primary: #2d2424;
+    --text-secondary: #8a7b7b;
+    --accent-pink: #ff91ad;
+    --accent-soft: #ffe3e9;
+    --accent-deep: #ff4d7d;
+    --gold-warm: #d4a373;
+    --shadow-subtle: 0 10px 40px rgba(0, 0, 0, 0.05);
+    --radius-modern: 24px;
+    --transition-smooth: 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body.minimalist-theme {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background: #1a1512;
+    background: radial-gradient(circle at 50% 40%, #2a221d 0%, #1a1512 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Start from top */
+    /* Keep the Polaroid near the center-top */
+    position: relative;
+    padding-bottom: 40px;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: #1a1512;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-heart {
+    font-size: 3rem;
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.loading-text {
+    color: #888;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    margin-top: 16px;
+    letter-spacing: 0.1em;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 21, 18, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.overlay-card {
+    text-align: center;
+    color: var(--bg-primary);
+}
+
+.overlay-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.overlay-card input {
+    width: 100%;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(166, 124, 82, 0.3);
+    border-radius: 12px;
+    margin: 24px 0;
+    font-size: 1rem;
+    text-align: center;
+    color: white;
+    outline: none;
+}
+
+/* Polaroid Card */
+.polaroid-wrapper {
+    perspective: 1000px;
+    margin-top: 5vh;
+    /* Fixed top margin */
+    margin-bottom: 20px;
+}
+
+.polaroid-card {
+    background: #fff;
+    padding: 16px 16px 80px 16px;
+    /* Increased bottom padding for waveform */
+    border-radius: 4px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 10px 20px rgba(0, 0, 0, 0.3);
+    /* Straightened for symmetry */
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.card-header {
+    padding: 8px 0;
+}
+
+.timer-top-fixed {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #888;
+    letter-spacing: 0.1em;
+    z-index: 100;
+}
+
+.photo-area {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    /* Doubled height: was 3/1 */
+    background: #fdfaf6;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid #efefef;
+    border-radius: 4px;
+}
+
+/* Printer Slit Effect */
+.photo-area::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 15px;
+    height: 100%;
+    background: linear-gradient(to left, #222 0%, #444 20%, transparent 100%);
+    z-index: 10;
+    border-left: 2px solid #555;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.sliding-container {
+    display: flex;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+.slide {
+    height: 100%;
+    width: auto;
+    /* Allow width to be determined by content */
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.single-montage {
+    height: 100%;
+    width: auto;
+}
+
+.progress-line {
+    position: absolute;
+    top: 0;
+    right: 15px;
+    /* Aligned with printer slit */
+    width: 2px;
+    height: 100%;
+    background: rgba(255, 61, 87, 0.8);
+    z-index: 11;
+    box-shadow: 0 0 10px rgba(255, 61, 87, 0.4);
+}
+
+#waveformCanvas {
+    position: absolute;
+    bottom: 20px;
+    /* Positioned near the bottom of the white card */
+    left: 16px;
+    width: calc(100% - 32px);
+    height: 50px;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.card-footer {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.caption {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.sub-caption {
+    font-size: 0.75rem;
+    color: #888;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* Interaction area */
+.interaction-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+}
+
+.music-box-crank {
+    width: 110px;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    position: relative;
+    border: 1px solid rgba(166, 124, 82, 0.2);
+    cursor: grab;
+    touch-action: none;
+}
+
+.crank-arm {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.crank-knob {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(166, 124, 82, 0.3);
+    position: absolute;
+    top: -10px;
+    left: calc(50% - 20px);
+    pointer-events: auto;
+}
+
+.heart-icon {
+    font-size: 1.2rem;
+    color: var(--accent-brown);
+    user-select: none;
+}
+
+.crank-arm::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 50%;
+    background: linear-gradient(to bottom, #eee, #ddd);
+    transform: translate(-50%, -100%);
+    border-radius: 2px;
+}
+
+.idle-prompt {
+    position: fixed;
+    bottom: 20px;
+    /* Lowered from 50px */
+    /* Pinned to the very bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    color: #ccc;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    letter-spacing: 0.05em;
+    z-index: 100;
+    pointer-events: none;
+    text-align: center;
+    width: 100%;
+}
+
+.idle-prompt.show {
+    opacity: 1;
+}
+
+.subtitle-box {
+    min-height: 60px;
+    text-align: center;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* RECORD MODE (Cinematic) */
+#recordMode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.record-header-text {
+    text-align: center;
+    color: var(--bg-primary);
+}
+
+.record-header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin: 0;
+}
+
+.record-header-text p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+.record-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+}
+
+.record-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.mic-icon {
+    font-size: 2.5rem;
+    filter: sepia(1) saturate(0.5);
+}
+
+#recordTimer {
+    font-family: 'Inter', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.record-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-round {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fdfbf8;
+    border: 4px solid #f2e8df;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.btn-round:hover {
+    transform: scale(1.05);
+}
+
+.btn-inner {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-brown);
+    transition: all 0.3s ease;
+}
+
+.status-recording .btn-inner {
+    background: #d44d44;
+    /* Red for recording */
+    border-radius: 4px;
+    transform: scale(0.6);
+}
+
+#recordStatus {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.preview-controls {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.btn {
+    flex: 1;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn.primary {
+    background: var(--accent-brown);
+    color: white;
+}
+
+.btn.secondary {
+    background: #f2e8df;
+    color: var(--text-primary);
+}
+
+/* Animation Overlay */
+@keyframes heartPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.heart-knob:active {
+    animation: heartPulse 0.4s infinite;
+}

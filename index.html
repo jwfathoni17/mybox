@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mybox for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="minimalist-theme">
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-heart">❤</div>
+      <p class="loading-text">Menyiapkan kenangan...</p>
+    </div>
+  </div>
+
+  <!-- Password Overlay -->
+  <div id="passwordOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>Ssst... Siapa ini?</h2>
+      <p>Masukkan password untuk masuk</p>
+      <input type="password" id="passwordInput" placeholder="Password">
+      <button id="passwordSubmit" class="btn primary">Masuk</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- LISTEN MODE -->
+    <div id="listenMode" class="mode-container">
+      <div class="timer-top-fixed" id="timerDisplay">0:00 / 0:18</div>
+
+      <main class="polaroid-wrapper">
+        <div class="polaroid-card" id="polaroid">
+
+          <div class="photo-area">
+            <div class="sliding-container" id="slidingContainer">
+              <img src="assets/gambar.png" alt="Memories" class="slide single-montage">
+            </div>
+            <div class="progress-line"></div>
+          </div>
+          <canvas id="waveformCanvas"></canvas>
+
+        </div>
+      </main>
+
+      <footer class="interaction-area">
+        <div class="music-box-crank" id="crankBase">
+          <div class="crank-arm" id="crankHandle">
+            <div class="crank-knob">
+              <div class="heart-icon">❤</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="idleMessage" class="idle-prompt show">
+          Putar untuk mendengarkan...
+        </div>
+
+        <div class="subtitle-box" id="subtitleBox">
+          ...
+        </div>
+      </footer>
+    </div>
+
+    <!-- RECORD MODE (Minimalist) -->
+    <div id="recordMode" class="mode-container hidden">
+      <header class="record-header-text">
+        <h1>Record <span class="accent-brown">Voice</span></h1>
+        <p>Pesan cinta untuk hari istimewa</p>
+      </header>
+
+      <main class="record-card">
+        <div class="record-visual">
+          <div class="mic-icon">🎙️</div>
+          <div class="timer" id="recordTimer">0:00</div>
+        </div>
+
+        <div class="record-controls">
+          <button id="recordBtn" class="btn-round">
+            <div class="btn-inner"></div>
+          </button>
+          <p id="recordStatus">Tap untuk mulai merekam</p>
+        </div>
+
+        <div class="preview-controls hidden" id="previewControls">
+          <button id="saveBtn" class="btn primary">Simpan Pesan</button>
+          <button id="resetBtn" class="btn secondary">Ulangi</button>
+        </div>
+      </main>
+    </div>
+
+    <audio id="voiceNote" crossorigin="anonymous"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
